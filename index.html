@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>别装了，嘴比钢筋还硬，测测你有多难搞？</title>
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --card: #fffdf9;
+      --text: #3d352e;
+      --muted: #7a6f64;
+      --accent-a: #6f8a87; /* 清醒系 */
+      --accent-b: #d68c7f; /* 傲娇系 */
+      --accent-c: #8e7c93; /* 重力系 */
+      --accent-d: #d4a65a; /* 直球系 */
+      --btn: #4a4037;
+      --btn-hover: #352d26;
+      --border: #e6dfd5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 12px 36px rgba(61, 53, 46, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--muted);
+      background: #eee8df;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 24px;
+      line-height: 1.4;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .types-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .type-pill {
+      padding: 12px;
+      border-radius: 14px;
+      background: #faf6f0;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .type-pill strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--btn);
+      color: #fff;
+      border: none;
+      padding: 15px 20px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #eee8df;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #faf6f0;
+      border: 1.5px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      line-height: 1.5;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent-a);
+      background: #f2ece3;
+    }
+
+    .option-btn.selected {
+      border-color: var(--btn);
+      background: #ebe3d7;
+      font-weight: 500;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--text);
+      border-color: var(--muted);
+    }
+
+    .btn-ghost:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .result-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 10px;
+      background: var(--accent-a);
+    }
+
+    .result-title {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .result-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .result-desc {
+      background: #faf6f0;
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 16px;
+      font-size: 14.5px;
+      margin-bottom: 22px;
+      line-height: 1.75;
+    }
+
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .bar-item {
+      font-size: 13px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #eee8df;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      background: #eee8df;
+      color: var(--text);
+      border: none;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #e2dad0;
+    }
+
+    .actions .btn-primary {
+      flex: 1;
+      font-size: 14px;
+      padding: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 欢迎页 -->
+    <div id="welcome-screen">
+      <div class="badge">真心话版 · 共 8 题</div>
+      <h1>别装了，嘴比钢筋还硬，测测你有多难搞？</h1>
+      <p class="subtitle">
+        别装体面，按你最真实的第一反应选（哪怕有点丢人也没事，反正没人知道）。看看你是哪一种「狠角色」。
+      </p>
+      <div class="types-grid">
+        <div class="type-pill">
+          <strong style="color: var(--accent-a);">清醒系</strong>
+          嘴上喊着算了，脑子已写完复盘
+        </div>
+        <div class="type-pill">
+          <strong style="color: var(--accent-b);">傲娇系</strong>
+          想黏得要死，嘴硬得像块铁
+        </div>
+        <div class="type-pill">
+          <strong style="color: var(--accent-c);">重力系</strong>
+          一旦上头就玩命，怕极了被丢下
+        </div>
+        <div class="type-pill">
+          <strong style="color: var(--accent-d);">直球系</strong>
+          不猜哑谜不内耗，爽了就说
+        </div>
+      </div>
+      <button type="button" class="btn-primary" id="start-btn">来吧，扒开看看</button>
+    </div>
+
+    <!-- 答题页 -->
+    <div id="quiz-screen" class="hidden">
+      <div class="progress-header">
+        <span id="question-counter">第 1 / 8 题</span>
+        <span id="progress-percent">12%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="question-text" id="question-text"></div>
+      <div class="options" id="options-container"></div>
+      <div class="nav-row">
+        <button type="button" class="btn-ghost" id="prev-btn">← 上一题</button>
+      </div>
+    </div>
+
+    <!-- 结果页 -->
+    <div id="result-screen" class="hidden">
+      <div class="result-tag" id="result-tag"></div>
+      <h2 class="result-title" id="result-title"></h2>
+      <p class="result-sub" id="result-sub"></p>
+      <div class="result-desc" id="result-desc"></div>
+      <div class="bars" id="bars-container"></div>
+      <div class="actions">
+        <button type="button" class="btn-secondary" id="copy-btn">复制结果文案</button>
+        <button type="button" class="btn-primary" id="restart-btn">再测一次</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "1. 喝了点微醺，或者半夜上头，不小心在心动对象面前露出了点“想黏糊、想被操”或“好喜欢你”的笨拙心思，第二天醒来你：",
+        options: [
+          { type: "A", text: "天塌了！原地复盘三小时自己昨晚怎么失控了，恨不得把这段记忆从对方脑子里格式化" },
+          { type: "B", text: "表面假装昨晚什么都没发生，甚至故意冷对方半天保全面子，其实耳朵红到下午" },
+          { type: "C", text: "整个人沉下去了，疯狂脑补：完了，他会不会觉得我太廉价、太腻歪、太掉价了？" },
+          { type: "D", text: "乐呵两秒：暴露就暴露呗，老娘/老子昨晚开心就行，爱咋咋地" }
+        ]
+      },
+      {
+        q: "2. 某天你彻底破防、委屈得想哭，找信任的人吐苦水，结果对方冷静地给你来了句“其实这事你自己也有问题”，你会：",
+        options: [
+          { type: "A", text: "眼泪瞬间憋回去，心里“啪”一下把对方踢出情绪倾诉群：行，以后只谈工作不谈心" },
+          { type: "B", text: "嘴上说“嗯嗯你说得对”，挂了电话把自己蒙进被子里狂掉小珍珠，觉得好丢人" },
+          { type: "C", text: "整个人像被扇了一巴掌，怀疑自己是不是真的又蠢又没用，根本不值得被心疼" },
+          { type: "D", text: "直接开喷：“闭嘴！我现在不需要人生导师，我就想听你陪我骂两句傻逼！”" }
+        ]
+      },
+      {
+        q: "3. 遇到一个特别拽、能力强、情绪稳得像 AI 的“强者型”异性，你的真实想法是：",
+        options: [
+          { type: "A", text: "欣赏归欣赏，但他休想拿捏我，评价权永远在我自己手里，绝不交底牌" },
+          { type: "B", text: "心里痒得不行、想被他按住夸，但表面装得比他还高冷，生怕显得自己倒贴" },
+          { type: "C", text: "彻底沦陷但极度卑微，他多看我一眼我能开心一天，冷淡一秒我能演完一部悲剧" },
+          { type: "D", text: "直接凑上去撩：“你好酷啊，方便交个朋友或者一起吃个饭吗？”" }
+        ]
+      },
+      {
+        q: "4. 暧昧拉扯了半天，对方突然冷下来了，或者你觉得再推进下去可能会被拒绝，你第一反应：",
+        options: [
+          { type: "A", text: "立刻止损！心里再喜欢也直接拉黑/退回安全距离，谁也别想看我输" },
+          { type: "B", text: "把壳焊死、发条贼潇洒的朋友圈装没事人，其实每隔五分钟偷看一次他有没有点开" },
+          { type: "C", text: "一边想狠心走人，一边又忍不住去翻聊天记录找蛛丝马迹，把自己折磨得半死" },
+          { type: "D", text: "烦死了别猜了！直接发消息问：“你到底啥意思？行就继续，不行我找下一个”" }
+        ]
+      },
+      {
+        q: "5. 对你来说，在床上/亲密关系里“彻底卸下防备、撒娇示弱”是什么体验？",
+        options: [
+          { type: "A", text: "最高级别的稀缺底牌！没确认绝对安全之前，谁也别想看到我失控的样子" },
+          { type: "B", text: "心里其实烧着一把火，但一喊出软话就觉得自己好矫情、好羞耻，嘴硬到最后一秒" },
+          { type: "C", text: "一旦放开了就会死死抓住对方，生怕自己需求太多把人吓跑，一边给一边慌" },
+          { type: "D", text: "贼爽啊！爱就是要坦荡荡地腻歪、要抱抱、要直白说出来，憋着多累啊" }
+        ]
+      },
+      {
+        q: "6. 你挑对象/朋友，骨子里最不能将就的一条“隐形高标准”是：",
+        options: [
+          { type: "A", text: "脑子得清醒、得跟我同频！聊不到一块去不如单着，凑合不如孤老" },
+          { type: "B", text: "得能看穿我的嘴硬和别扭，在我缩回壳里说反话时，能一把把我捞出来哄" },
+          { type: "C", text: "偏爱必须明目张胆、情绪绝对稳定，绝不能让我猜来猜去、没安全感" },
+          { type: "D", text: "爽快不拧巴、好玩不累，有话直说别搞那些弯弯绕绕的心理战" }
+        ]
+      },
+      {
+        q: "7. 好不容易从一段内耗/难受的关系里爬出来，半年后你回头看当时的自己：",
+        options: [
+          { type: "A", text: "开启上帝视角写总结：感谢他给我上了一课，边界感直接拉满，下次绝不踩坑" },
+          { type: "B", text: "脚趾抠地：“天呐我当时怎么那么傻、反应那么大！”赶紧跳过不想回忆" },
+          { type: "C", text: "心里还是有个小疙瘩，把那次教训锁进保险柜，变成下一段关系更厚的防弹衣" },
+          { type: "D", text: "早就翻篇了！聚会时还能当成下酒段子跟闺蜜/哥们笑到拍桌子" }
+        ]
+      },
+      {
+        q: "8. 用一句大实话总结你现在的“感情与情绪自理状态”：",
+        options: [
+          { type: "A", text: "心里八级地震，脸上微风拂面；脑子里永远坐着个冷静的小人在记笔记" },
+          { type: "B", text: "嘴上喊着“不需要对的人”，身体诚实得一批，就等个能接住我别扭的人" },
+          { type: "C", text: "看着挺能扛事，其实心里藏着块一碰就碎的玻璃，极度渴望被稳稳偏爱" },
+          { type: "D", text: "有气当场发、有爱当场说，绝不隔夜绝不憋屈，谁也别想耗死我" }
+        ]
+      }
+    ];
+
+    const profiles = {
+      A: {
+        name: "清醒系",
+        tag: "嘴硬复盘怪 · 边界感狠人",
+        color: "#6f8a87",
+        desc: "你骨子里就是个带着“上帝视角”的狠人。哪怕上一秒心里已经八级地震、委屈得想逃离地球，下一秒脑子里那个冷静的小人就能拎着记录本出来复盘机制、划清界限。你不是不需要爱，你是筛选成本高到离谱——宁可一个人舒舒服服单着，也绝不跟耗你能量的人将就。一旦谁想拿捏你，分分钟被你利落止损。"
+      },
+      B: {
+        name: "傲娇系",
+        tag: "嘴上喊算了 · 身体很诚实",
+        color: "#d68c7f",
+        desc: "你心里明明住着一团热乎乎、想黏糊、想被偏爱到发疯的火，外面却偏偏焊了一层厚厚的“体面壳”。一不小心露了一点点喜欢或脆弱，你就觉得“天已塌了”，只想光速缩回安全区嘴硬保命。但说真的，你的反差感才是最致命的——等你真正遇到那个懒得端着、全面暴露的人，反而是最容易谈成的那一个。"
+      },
+      C: {
+        name: "重力系",
+        tag: "爱就玩命 · 极度怕被丢下",
+        color: "#8e7c93",
+        desc: "你根本不是“玻璃心”，你只是把感情押得太重了。一旦你把谁放进心里，对方的一句话、一个眼神都能直接左右你的情绪权重。你特别怕自己显得“沉重、麻烦”，所以经常把委屈死死咽回肚子里自己消化。你需要的不是讲道理的导师，而是一个明目张胆偏爱你、绝不让你猜的人。"
+      },
+      D: {
+        name: "直球系",
+        tag: "爽快不隔夜 · 专门克别扭",
+        color: "#d4a65a",
+        desc: "你在关系里几乎不拧巴，信奉“有话直说、爽了就上、不行拉倒”。撒娇、露拙、表达欲望对你来说都再正常不过，完全没有那种沉重的偶像包袱。你是所有清醒系、傲娇系和重力系眼里的“天菜”——因为你那股坦荡劲儿，刚好能一键破解他们所有的心理防线。"
+      }
+    };
+
+    let currentIndex = 0;
+    const answers = new Array(questions.length).fill(null);
+
+    const welcomeScreen = document.getElementById("welcome-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    const startBtn = document.getElementById("start-btn");
+    const prevBtn = document.getElementById("prev-btn");
+    const restartBtn = document.getElementById("restart-btn");
+    const copyBtn = document.getElementById("copy-btn");
+
+    const questionCounter = document.getElementById("question-counter");
+    const progressPercent = document.getElementById("progress-percent");
+    const progressFill = document.getElementById("progress-fill");
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+
+    let latestShareText = "";
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      const num = currentIndex + 1;
+      const total = questions.length;
+      const pct = Math.round((num / total) * 100);
+
+      questionCounter.textContent = `第 ${num} / ${total} 题`;
+      progressPercent.textContent = `${pct}%`;
+      progressFill.style.width = `${pct}%`;
+      questionText.textContent = q.q;
+
+      optionsContainer.innerHTML = "";
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (answers[currentIndex] === opt.type ? " selected" : "");
+        btn.textContent = `${opt.type}. ${opt.text}`;
+        btn.addEventListener("click", () => {
+          answers[currentIndex] = opt.type;
+          renderQuestion();
+          setTimeout(() => {
+            if (currentIndex < questions.length - 1) {
+              currentIndex++;
+              renderQuestion();
+            } else {
+              showResult();
+            }
+          }, 180);
+        });
+        optionsContainer.appendChild(btn);
+      });
+
+      prevBtn.disabled = currentIndex === 0;
+    }
+
+    function showResult() {
+      const counts = { A: 0, B: 0, C: 0, D: 0 };
+      answers.forEach((a) => {
+        if (a) counts[a]++;
+      });
+
+      const maxCount = Math.max(...Object.values(counts));
+      const winners = Object.keys(counts).filter((k) => counts[k] === maxCount);
+
+      const primary = profiles[winners[0]];
+      const resultTag = document.getElementById("result-tag");
+      const resultTitle = document.getElementById("result-title");
+      const resultSub = document.getElementById("result-sub");
+      const resultDesc = document.getElementById("result-desc");
+      const barsContainer = document.getElementById("bars-container");
+
+      if (winners.length === 1) {
+        resultTag.textContent = primary.tag;
+        resultTag.style.background = primary.color;
+        resultTitle.textContent = `你是：${primary.name}`;
+        resultSub.textContent = `在 8 道题里占比最高（${maxCount}/8）`;
+        resultDesc.textContent = primary.desc;
+        latestShareText = `我刚测完「你搞起感情到底有多别扭？」，结果是【${primary.name}】（${primary.tag}）！太准了你快测测～`;
+      } else {
+        const names = winners.map((w) => profiles[w].name).join(" + ");
+        const tags = winners.map((w) => profiles[w].tag).join(" ｜ ");
+        resultTag.textContent = "复合人格";
+        resultTag.style.background = primary.color;
+        resultTitle.textContent = `你是：${names}`;
+        resultSub.textContent = tags;
+        resultDesc.innerHTML = winners
+          .map((w) => `<strong>${profiles[w].name}：</strong>${profiles[w].desc}`)
+          .join("<br><br>");
+        latestShareText = `我刚测完「你搞起感情到底有多别扭？」，居然是复合人格【${names}】！太准了你快测测～`;
+      }
+
+      barsContainer.innerHTML = "";
+      ["A", "B", "C", "D"].forEach((key) => {
+        const p = profiles[key];
+        const count = counts[key];
+        const percent = Math.round((count / questions.length) * 100);
+        const item = document.createElement("div");
+        item.className = "bar-item";
+        item.innerHTML = `
+          <div class="bar-label">
+            <span>${p.name}</span>
+            <span>${percent}%（${count} 题）</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: ${percent}%; background: ${p.color};"></div>
+          </div>
+        `;
+        barsContainer.appendChild(item);
+      });
+
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+    }
+
+    startBtn.addEventListener("click", () => {
+      welcomeScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      renderQuestion();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    restartBtn.addEventListener("click", () => {
+      currentIndex = 0;
+      answers.fill(null);
+      resultScreen.classList.add("hidden");
+      welcomeScreen.classList.remove("hidden");
+    });
+
+    copyBtn.addEventListener("click", () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(latestShareText).then(() => {
+          copyBtn.textContent = "已复制文案！";
+          setTimeout(() => (copyBtn.textContent = "复制结果文案"), 1800);
+        });
+      } else {
+        copyBtn.textContent = "请手动截图分享";
+        setTimeout(() => (copyBtn.textContent = "复制结果文案"), 1800);
+      }
+    });
+  </script>
+</body>
+</html>
